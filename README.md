@@ -1,46 +1,76 @@
-# Qabatiya Municipality Portal
+# Silat Al-Dhahr Municipality Portal
+
+![Municipality Logo](images/silat-logo.png)
 
 ## Project Description
-A web application designed to provide electronic municipal
-services and improve communication between citizens
-and municipality employees.
+
+An educational web application designed to improve
+communication between citizens and municipality employees
+in Silat Al-Dhahr, Jenin, Palestine.
+
+This project is an unofficial student prototype.
 
 ## Development Team
 
-| Student Name | Responsibility |
+| Student Name | Assigned Responsibility |
 |---|---|
 | Mohammed Abuqayas | Admin Dashboard and Database |
 | Laith Nazzal | Electronic Services System |
-| Nawa | Complaints Management System |
+| Nawa Hammad | Complaints Management System |
 | Zeena Abubaker | Citizen Account System |
 
-## Project Objectives
+## Implemented Features
 
-- Develop citizen accounts.
-- Improve municipal electronic services.
-- Enhance the complaints management system.
-- Develop the employee dashboard.
-- Connect all services to the database.
-- Improve website design and usability.
+- Arabic user interface.
+- Responsive website design.
+- Light and dark modes.
+- Complaint submission system.
+- Complaint image attachments.
+- Employee login system.
+- Admin dashboard.
+- Complaint status management.
+- Database integration.
+- Interactive map of Silat Al-Dhahr.
+- Municipality contact information.
 
-## Technologies
+## Features Under Development
+
+- Citizen registration and accounts.
+- Electronic payment services.
+- Building license requests.
+- Appointment booking.
+- Document requests.
+- Contact messaging system.
+
+## Technologies Used
 
 - HTML
 - CSS
 - JavaScript
 - PHP
 - MySQL
+- Leaflet
+- OpenStreetMap
 - WampServer
 - GitHub
 
 ## Project Status
 
-Under Development.
+Functional complaint management prototype.
+Additional municipal services are under development.
 
-## Original Project
+## Original Project and Credits
 
-Based on the previous semester's project:
+Based on the previous project:
 https://github.com/Akthamturk/portal
 
-New features and improvements will be developed
-by the current team.
+The current adaptation includes a new municipality
+identity, updated interface, map, contact information
+and improvements to the administration dashboard.
+
+AI-assisted development was used for code modifications.
+
+## Disclaimer
+
+This is an educational project and is not an official
+municipality website.
