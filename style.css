@@ -1,25 +1,27 @@
 :root {
   --bg: #ffffff;
-  --section-bg: #e3f6f5;
+  --section-bg: #edf5ed;
   --card-bg: #ffffff;
-  --text: #272343;
-  --muted-text: rgba(39, 35, 67, 0.75);
-  --primary: #272343;
-  --accent: #bae8e8;
-  --border: rgba(39, 35, 67, 0.12);
-  --shadow: 0 20px 50px rgba(39, 35, 67, 0.12);
-  --soft-shadow: 0 10px 28px rgba(39, 35, 67, 0.1);
+  --text: #19483c;
+  --muted-text: rgba(25, 72, 60, 0.75);
+  --primary: #19483c;
+  --accent: #cde8d8;
+  --border: rgba(25, 72, 60, 0.12);
+  --shadow: 0 20px 50px rgba(25, 72, 60, 0.12);
+  --soft-shadow: 0 10px 28px rgba(25, 72, 60, 0.1);
   --header-bg: rgba(255, 255, 255, 0.94);
   --hero-text: #ffffff;
-  --hero-muted: #e3f6f5;
-  --hero-overlay: linear-gradient(90deg, rgba(39, 35, 67, 0.64), rgba(39, 35, 67, 0.9));
+  --hero-muted: #edf5ed;
+  --hero-overlay: linear-gradient(90deg, rgba(15, 46, 37, 0.34), rgba(15, 46, 37, 0.88));
   --input-bg: #ffffff;
   --primary-contrast: #ffffff;
-  --accent-contrast: #272343;
-  --footer-bg: #272343;
+  --accent-contrast: #19483c;
+  --footer-bg: #19483c;
   --footer-text: #ffffff;
-  --footer-link: #e3f6f5;
-  --hero-image: url("./images/qabatiya-hero.png");
+  --footer-link: #edf5ed;
+  /* Silat ad-Dhahr photograph: محمد الفلسطيني, public domain.
+     https://commons.wikimedia.org/wiki/File:SilatalDhahr.jpg */
+  --hero-image: url("./images/silat-al-dhahr-hero.jpg"), url("https://upload.wikimedia.org/wikipedia/commons/9/9f/SilatalDhahr.jpg");
 }
 body.dark-mode {
   --bg: #111827;
@@ -27,16 +29,16 @@ body.dark-mode {
   --card-bg: #172033;
   --text: #f9fafb;
   --muted-text: rgba(249, 250, 251, 0.75);
-  --primary: #bae8e8;
-  --accent: #272343;
+  --primary: #cde8d8;
+  --accent: #19483c;
   --border: rgba(255, 255, 255, 0.12);
   --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
   --soft-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
   --header-bg: rgba(17, 24, 39, 0.94);
-  --hero-overlay: rgba(39, 35, 67, 0.72);
+  --hero-overlay: rgba(25, 72, 60, 0.72);
   --input-bg: #111827;
-  --primary-contrast: #272343;
-  --accent-contrast: #bae8e8;
+  --primary-contrast: #19483c;
+  --accent-contrast: #cde8d8;
   --footer-bg: #0b1120;
   --footer-text: #f9fafb;
   --footer-link: rgba(249, 250, 251, 0.82);
@@ -158,7 +160,7 @@ img {
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
   color: #ffffff;
-  background: #272343;
+  background: #19483c;
   font-size: 0.95rem;
   font-weight: 800;
   box-shadow: var(--soft-shadow);
@@ -167,24 +169,24 @@ img {
 
 .nav-links .admin-login-btn:hover,
 .nav-links .admin-login-btn:focus {
-  color: #272343;
-  background: #bae8e8;
-  border-color: #bae8e8;
+  color: #19483c;
+  background: #cde8d8;
+  border-color: #cde8d8;
   outline: none;
-  box-shadow: 0 12px 28px rgba(39, 35, 67, 0.14);
+  box-shadow: 0 12px 28px rgba(25, 72, 60, 0.14);
   transform: translateY(-2px);
 }
 
 body.dark-mode .nav-links .admin-login-btn {
-  color: #272343;
-  background: #bae8e8;
-  border-color: rgba(186, 232, 232, 0.42);
+  color: #19483c;
+  background: #cde8d8;
+  border-color: rgba(205, 232, 216, 0.42);
 }
 
 body.dark-mode .nav-links .admin-login-btn:hover,
 body.dark-mode .nav-links .admin-login-btn:focus {
   color: #ffffff;
-  background: #272343;
+  background: #19483c;
 }
 
 .theme-toggle-item {
@@ -228,7 +230,7 @@ body.dark-mode .nav-links .admin-login-btn:focus {
 .theme-toggle:focus {
   border-color: var(--primary);
   outline: none;
-  box-shadow: 0 0 0 4px rgba(186, 232, 232, 0.28);
+  box-shadow: 0 0 0 4px rgba(205, 232, 216, 0.28);
   transform: translateY(-1px);
 }
 
@@ -275,6 +277,7 @@ body.dark-mode .theme-toggle:focus .theme-icon {
   padding: 92px 20px 76px;
   overflow: hidden;
   color: var(--hero-text);
+  background-color: #19483c;
   background-image: var(--hero-image);
   background-position: center;
   background-size: cover;
@@ -350,7 +353,7 @@ body.dark-mode .theme-toggle:focus .theme-icon {
 .btn-primary {
   color: var(--accent-contrast);
   background: var(--accent);
-  box-shadow: 0 12px 28px rgba(186, 232, 232, 0.25);
+  box-shadow: 0 12px 28px rgba(205, 232, 216, 0.25);
 }
 
 .btn-secondary {
@@ -604,11 +607,11 @@ body.dark-mode .theme-toggle:focus .theme-icon {
 }
 .portal-form input:focus,.portal-form select:focus,.portal-form textarea:focus,.location-button:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(186, 232, 232, 0.65);
+  box-shadow: 0 0 0 4px rgba(205, 232, 216, 0.65);
 }
 .portal-form .invalid {
   border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(186, 232, 232, 0.85);
+  box-shadow: 0 0 0 4px rgba(205, 232, 216, 0.85);
 }
 .full-row {
   grid-column: 1 / -1;
@@ -644,7 +647,7 @@ body.dark-mode .theme-toggle:focus .theme-icon {
   color: var(--primary-contrast);
   background: var(--primary);
   border-color: var(--primary);
-  box-shadow: 0 14px 34px rgba(39, 35, 67, 0.2);
+  box-shadow: 0 14px 34px rgba(25, 72, 60, 0.2);
 }
 .form-message {
   min-height: 30px;
@@ -652,7 +655,7 @@ body.dark-mode .theme-toggle:focus .theme-icon {
   font-weight: 800;
 }
 body.dark-mode .hero-overlay {
-  background: rgba(39, 35, 67, 0.72);
+  background: rgba(25, 72, 60, 0.72);
 }
 body.dark-mode input,
 body.dark-mode textarea,
@@ -904,7 +907,7 @@ body.dark-mode .map-box {
   border: 4px solid #ffffff;
   border-radius: 50% 50% 50% 0;
   background: var(--primary);
-  box-shadow: 0 8px 20px rgba(39, 35, 67, 0.26);
+  box-shadow: 0 8px 20px rgba(25, 72, 60, 0.26);
   transform: rotate(-45deg);
 }
 .municipal-map-marker.projects {
@@ -919,12 +922,12 @@ body.dark-mode .map-box {
 }
 .leaflet-popup-content-wrapper {
   border-radius: 8px;
-  box-shadow: 0 14px 34px rgba(39, 35, 67, 0.2);
+  box-shadow: 0 14px 34px rgba(25, 72, 60, 0.2);
 }
 .leaflet-popup-content {
   direction: rtl;
   text-align: right;
-  color: #272343;
+  color: #19483c;
   font-family: "Cairo", "Tajawal", Arial, sans-serif;
   font-weight: 700;
   line-height: 1.8;
@@ -936,11 +939,11 @@ body.dark-mode .map-box {
 }
 .leaflet-control-attribution {
   direction: rtl;
-  color: #272343;
+  color: #19483c;
   font-family: "Cairo", "Tajawal", Arial, sans-serif;
 }
 .leaflet-control-attribution a {
-  color: #272343;
+  color: #19483c;
   font-weight: 800;
 }
 .contact-list {
@@ -1007,7 +1010,7 @@ body.dark-mode .map-box {
 .modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(39, 35, 67, 0.68);
+  background: rgba(25, 72, 60, 0.68);
 }
 .modal-panel {
   position: relative;
@@ -1247,3 +1250,9 @@ body.dark-mode .map-box {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Small visual improvements for the student demo. */
+.service-card, .news-card, .portal-form, .citizen-board, .map-box {
+  border-radius: 16px;
+}
+button:disabled { cursor: not-allowed; opacity: .65; }

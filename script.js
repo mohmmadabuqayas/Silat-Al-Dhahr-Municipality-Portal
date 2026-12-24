@@ -9,9 +9,16 @@ const fileInput = document.getElementById("photoInput");
 const fileLabel = document.getElementById("fileLabel");
 const locationButton = document.getElementById("locationButton");
 const areaInput = document.getElementById("areaInput");
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const arabicDigits = new Intl.NumberFormat("ar-EG", { maximumFractionDigits: 0 });
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+const arabicDigits = new Intl.NumberFormat("ar-EG", {
+  maximumFractionDigits: 0
+});
+
+// Dark Mode
 
 const themeIcons = {
   moon: `
@@ -29,12 +36,16 @@ const themeIcons = {
 
 function renderThemeToggle(toggleBtn, isDark) {
   const icon = toggleBtn.querySelector(".theme-icon");
-  const nextLabel = isDark ? "تفعيل الوضع النهاري" : "تفعيل الوضع الليلي";
 
-  toggleBtn.setAttribute("aria-label", nextLabel);
+  toggleBtn.setAttribute(
+    "aria-label",
+    isDark ? "تفعيل الوضع النهاري" : "تفعيل الوضع الليلي"
+  );
 
   if (icon) {
-    icon.innerHTML = isDark ? themeIcons.sun : themeIcons.moon;
+    icon.innerHTML = isDark
+      ? themeIcons.sun
+      : themeIcons.moon;
   }
 }
 
@@ -48,24 +59,37 @@ function initThemeToggle() {
 
   if (!toggleBtn) return;
 
-  renderThemeToggle(toggleBtn, document.body.classList.contains("dark-mode"));
+  renderThemeToggle(
+    toggleBtn,
+    document.body.classList.contains("dark-mode")
+  );
 
   toggleBtn.addEventListener("click", function () {
     document.body.classList.toggle("dark-mode");
 
-    const isDark = document.body.classList.contains("dark-mode");
+    const isDark =
+      document.body.classList.contains("dark-mode");
+
     localStorage.setItem("theme", isDark ? "dark" : "light");
+
     renderThemeToggle(toggleBtn, isDark);
   });
 }
 
 document.addEventListener("DOMContentLoaded", initThemeToggle);
 
+// Navigation Menu
+
 function setMenu(open) {
   navLinks.classList.toggle("is-open", open);
   document.body.classList.toggle("menu-open", open);
+
   menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة");
+
+  menuToggle.setAttribute(
+    "aria-label",
+    open ? "إغلاق القائمة" : "فتح القائمة"
+  );
 }
 
 if (menuToggle && navLinks) {
@@ -78,94 +102,161 @@ if (menuToggle && navLinks) {
   });
 }
 
+// Smooth Scrolling
+
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", (event) => {
-    const target = document.querySelector(link.getAttribute("href"));
+    const href = link.getAttribute("href");
+
+    if (!href || href === "#") return;
+
+    const target = document.querySelector(href);
+
     if (!target) return;
+
     event.preventDefault();
-    target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+
+    target.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "start"
+    });
   });
 });
+
+// Electronic Services
 
 document.querySelectorAll(".service-action").forEach((button) => {
   button.addEventListener("click", () => {
     const serviceName = button.dataset.service;
+
+    if (serviceName === "تقديم شكوى") {
+      document.getElementById("complaints")?.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "start"
+      });
+
+      return;
+    }
+
+    if (!serviceModal || !modalTitle || !modalText) return;
+
     modalTitle.textContent = serviceName;
-    modalText.textContent = `سيتم فتح نموذج خدمة ${serviceName} بعد ربط البوابة بنظام البلدية.`;
+
+    modalText.textContent =
+      "هذه الخدمة قيد التطوير وستتوفر في إصدار لاحق.";
+
     serviceModal.classList.add("is-open");
     serviceModal.setAttribute("aria-hidden", "false");
   });
 });
 
+function closeModal() {
+  if (!serviceModal) return;
+
+  serviceModal.classList.remove("is-open");
+  serviceModal.setAttribute("aria-hidden", "true");
+}
+
 document.querySelectorAll("[data-close-modal]").forEach((button) => {
-  button.addEventListener("click", () => {
-    serviceModal.classList.remove("is-open");
-    serviceModal.setAttribute("aria-hidden", "true");
-  });
+  button.addEventListener("click", closeModal);
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && serviceModal.classList.contains("is-open")) {
-    serviceModal.classList.remove("is-open");
-    serviceModal.setAttribute("aria-hidden", "true");
+  if (event.key === "Escape") {
+    closeModal();
   }
 });
 
+// Complaint Image
+
 if (fileInput && fileLabel) {
   fileInput.addEventListener("change", () => {
-    fileLabel.textContent = fileInput.files.length ? "تم اختيار صورة" : "اختيار صورة";
+    fileLabel.textContent = fileInput.files.length
+      ? "تم اختيار صورة"
+      : "اختيار صورة";
   });
 }
 
-if (locationButton) {
+// Approximate Location
+
+if (locationButton && areaInput) {
   locationButton.addEventListener("click", () => {
-    locationButton.textContent = "تم تحديد الموقع التقريبي";
+    areaInput.value = "سيلة الظهر - موقع غير محدد";
 
-    if (areaInput) {
-      areaInput.value = "تم تحديد الموقع التقريبي";
-    }
+    locationButton.textContent = "تحديد الموقع قيد التطوير";
   });
 }
+
+// Complaint Form Validation
 
 if (complaintForm) {
   complaintForm.addEventListener("submit", (event) => {
-    const requiredFields = complaintForm.querySelectorAll("[required]");
+    const requiredFields =
+      complaintForm.querySelectorAll("[required]");
+
     let valid = true;
 
     requiredFields.forEach((field) => {
       const hasValue = field.value.trim().length > 0;
+
       field.classList.toggle("invalid", !hasValue);
+
       if (!hasValue) valid = false;
     });
 
     if (!valid) {
       event.preventDefault();
-      complaintMessage.textContent = "يرجى تعبئة الحقول المطلوبة قبل الإرسال.";
+
+      if (complaintMessage) {
+        complaintMessage.textContent =
+          "يرجى تعبئة الحقول المطلوبة قبل الإرسال.";
+      }
     }
   });
 }
 
+// Contact Form
+
 document.querySelectorAll(".contact-form").forEach((form) => {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+
     const button = form.querySelector("button[type='submit']");
-    button.textContent = "تم إرسال الرسالة";
-    form.reset();
+
+    if (!button) return;
+
+    button.textContent = "خدمة التواصل قيد التطوير";
+
     window.setTimeout(() => {
       button.textContent = "إرسال الرسالة";
-    }, 2200);
+    }, 2500);
   });
 });
 
+// Statistics Animation
+
 function animateCount(element) {
   const target = Number(element.dataset.target || 0);
+
+  if (prefersReducedMotion) {
+    element.textContent = arabicDigits.format(target);
+    return;
+  }
+
   const duration = 1100;
   const start = performance.now();
 
   function tick(now) {
-    const progress = Math.min((now - start) / duration, 1);
+    const progress = Math.min(
+      (now - start) / duration,
+      1
+    );
+
     const eased = 1 - Math.pow(1 - progress, 3);
-    element.textContent = arabicDigits.format(Math.round(target * eased));
+
+    element.textContent = arabicDigits.format(
+      Math.round(target * eased)
+    );
 
     if (progress < 1) {
       requestAnimationFrame(tick);
@@ -176,17 +267,26 @@ function animateCount(element) {
 }
 
 const statsGrid = document.getElementById("statsGrid");
+
 if (statsGrid) {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      entry.target.querySelectorAll(".count").forEach(animateCount);
+
+      entry.target
+        .querySelectorAll(".count")
+        .forEach(animateCount);
+
       observer.disconnect();
     });
-  }, { threshold: 0.3 });
+  }, {
+    threshold: 0.3
+  });
 
   observer.observe(statsGrid);
 }
+
+// Silat Al-Dhahr Map
 
 function createMapMarker(type = "default") {
   if (!window.L) return null;
@@ -200,87 +300,89 @@ function createMapMarker(type = "default") {
   });
 }
 
-function initializeQabatiyaMap() {
+function initializeSilatMap() {
   const mapElement = document.getElementById("qabatiyaMap");
-  if (!mapElement || !window.L || mapElement.dataset.loaded === "true") return;
+
+  if (
+    !mapElement ||
+    !window.L ||
+    mapElement.dataset.loaded === "true"
+  ) {
+    return;
+  }
 
   mapElement.dataset.loaded = "true";
-  const qabatiyaCoords = [32.4106, 35.2809];
+
+  const silatCoords = [32.31965, 35.18517];
 
   const map = L.map("qabatiyaMap", {
     scrollWheelZoom: false,
     attributionControl: false
-  }).setView(qabatiyaCoords, 15);
+  }).setView(silatCoords, 15);
 
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19
-  }).addTo(map);
+  L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+      maxZoom: 19
+    }
+  ).addTo(map);
 
-  L.control.attribution({ prefix: false })
-    .addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">مساهمو خريطة الشارع المفتوحة</a>')
+  L.control.attribution({
+    prefix: false
+  })
+    .addAttribution(
+      '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    )
     .addTo(map);
 
-  const locations = [
-    {
-      title: "بلدية قباطية",
-      coords: [32.4106, 35.2809],
-      description: "الموقع الرئيسي لبلدية قباطية",
-      type: "default"
-    },
-    {
-      title: "البلدة القديمة",
-      coords: [32.4120, 35.2788],
-      description: "منطقة تراثية داخل المدينة",
-      type: "default"
-    },
-    {
-      title: "منطقة خدمات",
-      coords: [32.4094, 35.2832],
-      description: "منطقة خدمات بلدية للمواطنين",
-      type: "services"
-    },
-    {
-      title: "مشروع تعبيد",
-      coords: [32.4078, 35.2814],
-      description: "مشروع تعبيد وتحسين شارع",
-      type: "projects"
-    },
-    {
-      title: "موقع شكوى",
-      coords: [32.4131, 35.2824],
-      description: "بلاغ مواطن قيد المتابعة",
-      type: "complaints"
-    }
-  ];
+  L.marker(silatCoords, {
+    icon: createMapMarker()
+  })
+    .addTo(map)
+    .bindPopup(`
+      <strong>سيلة الظهر</strong>
+      مركز البلدة التقريبي - محافظة جنين، فلسطين
+    `);
 
-  locations.forEach((location) => {
-    L.marker(location.coords, { icon: createMapMarker(location.type) })
-      .addTo(map)
-      .bindPopup(`
-        <strong>${location.title}</strong>
-        ${location.description}
-      `);
-  });
+  const refreshMap = () => {
+    window.setTimeout(() => map.invalidateSize(), 250);
+  };
 
-  const refreshMap = () => window.setTimeout(() => map.invalidateSize(), 250);
   refreshMap();
+
   window.addEventListener("resize", refreshMap);
+
   const mapObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) refreshMap();
+      if (entry.isIntersecting) {
+        refreshMap();
+      }
     });
-  }, { threshold: 0.25 });
+  }, {
+    threshold: 0.25
+  });
 
   mapObserver.observe(mapElement);
 }
-initializeQabatiyaMap();
+
+initializeSilatMap();
+
 if (window.location.hash === "#map") {
   window.setTimeout(() => {
-    document.getElementById("map")?.scrollIntoView({ behavior: "auto", block: "start" });
+    document.getElementById("map")?.scrollIntoView({
+      behavior: "auto",
+      block: "start"
+    });
   }, 700);
 }
 
-if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+// Website Animations
+
+if (
+  window.gsap &&
+  window.ScrollTrigger &&
+  !prefersReducedMotion
+) {
   gsap.registerPlugin(window.ScrollTrigger);
 
   gsap.from(".site-header", {
@@ -290,12 +392,33 @@ if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
     ease: "power3.out"
   });
 
-  gsap.timeline({ defaults: { duration: 0.85, ease: "power3.out" } })
-    .from(".hero-kicker", { y: 28, opacity: 0 })
-    .from(".hero h1", { y: 34, opacity: 0 }, "-=0.55")
-    .from(".hero-subtitle", { y: 32, opacity: 0 }, "-=0.55")
-    .from(".hero-description", { y: 28, opacity: 0 }, "-=0.5")
-    .from(".hero-actions .btn", { y: 24, opacity: 0, stagger: 0.12 }, "-=0.45");
+  gsap.timeline({
+    defaults: {
+      duration: 0.85,
+      ease: "power3.out"
+    }
+  })
+    .from(".hero-kicker", {
+      y: 28,
+      opacity: 0
+    })
+    .from(".hero h1", {
+      y: 34,
+      opacity: 0
+    }, "-=0.55")
+    .from(".hero-subtitle", {
+      y: 32,
+      opacity: 0
+    }, "-=0.55")
+    .from(".hero-description", {
+      y: 28,
+      opacity: 0
+    }, "-=0.5")
+    .from(".hero-actions .btn", {
+      y: 24,
+      opacity: 0,
+      stagger: 0.12
+    }, "-=0.45");
 
   gsap.utils.toArray(".reveal").forEach((element) => {
     gsap.from(element, {
