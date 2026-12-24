@@ -1,6 +1,8 @@
 # Silat Al-Dhahr Municipality Portal
 
-![Municipality Logo](images/silat-logo.png)
+<p align="center">
+  <img src="images/silat-logo.png" width="180" alt="Municipality Logo">
+</p>
 
 ## Project Description
 
